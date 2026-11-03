@@ -10,6 +10,23 @@ monorepo's git history (tags `auth/v0.1.0`–`auth/v0.1.5`) and summarize the so
 changes per release rather than every commit. `0.2.5` and `0.2.6` were tagged without an entry and
 reconstructed the same way on 2026-10-22.
 
+## [0.6.0] - 2026-11-03
+
+Auth moves to **Core 7** and leaves Core 6 behind. Core 7 gives the version to the module: no artifact declares one, and
+the registry refuses one that does. Auth's only artifact is its app, so `VERSION` moves from `AuthApp` to `AuthModule` —
+and it now follows the package: `0.6.0`. Validated against Core 7.0.0 in the Core-only host (suite green, `ui5:doctor`
+clean; the app's entry `no-cache`, Core's library `immutable` under its version and revalidated under any other, a
+namespace under the wrong prefix a 404, every response stamped with `X-LaravelUi5-Build`).
+
+No frontend change. The address moves from `@1.0.0` to `@0.6.0`, so every browser fetches the app's files once more.
+
+### Changed
+
+- **Requires `laravelui5/core ^7.0`** (was `^6.0`), and with it `laravelui5/odata ^5.0`.
+- **`VERSION` moves from `AuthApp` to `AuthModule`, and is `0.6.0`** (was `1.0.0` on the app). It follows the package
+  from now on. A host that extends `AuthApp` and declared `VERSION` there removes it; a dev vhost that proxies the app
+  under `@1.0.0` matches any version instead (`ProxyPassMatch ^/ui5/app/com/laravelui5/auth@[^/]+/…`).
+
 ## [0.5.0] - 2026-10-27
 
 Auth moves to **Core 6** and leaves Core 5 behind. Core 6 moves `#[Parameter]` from an action's handler to the action;

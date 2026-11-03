@@ -14,6 +14,13 @@ class AuthModule extends AbstractUi5Module implements Ui5Infrastructure, Ui5Infr
      */
     public const string ARTIFACT_ROOT = AuthApp::class;
 
+    /**
+     * The version every artifact of the module runs under, and the `@{version}` of its addresses.
+     * It follows the package: bump it with every release.
+     */
+    // Spec: core/module-artifacts-v1.0 D20.
+    public const string VERSION = '0.6.0';
+
     public function requiresAuth(): bool
     {
         return false;
