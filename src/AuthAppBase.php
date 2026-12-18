@@ -12,6 +12,8 @@ use LaravelUi5\Core\Ui5\AbstractUi5App;
  * members here are derived from the UI5 source build and re-sync on refresh: the
  * title/description and the bootstrap attributes / head script / CSS that change
  * when you add a `sap.*` library or adjust the UI5 project.
+ *
+ * @internal Generated base of AuthApp, not an extension point — rewritten on every refresh.
  */
 abstract class AuthAppBase extends AbstractUi5App
 {
@@ -20,12 +22,17 @@ abstract class AuthAppBase extends AbstractUi5App
 
     public function getUi5BootstrapAttributes(): array
     {
-        return array (
-  'on-init' => 'module:sap/ui/core/ComponentSupport',
-  'compat-version' => 'edge',
-  'frame-options' => 'trusted',
-  'async' => 'true',
-);
+        return [
+            'on-init' => 'module:sap/ui/core/ComponentSupport',
+            'compat-version' => 'edge',
+            'frame-options' => 'trusted',
+            'async' => 'true',
+        ];
+    }
+
+    public function getUi5Version(): ?string
+    {
+        return '1.136.22';
     }
 
     public function getAdditionalHeadScript(): ?string
